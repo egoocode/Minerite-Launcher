@@ -1,0 +1,16 @@
+{
+  "name": "minerite-presence-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Service de présence pour le launcher Minerite",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
