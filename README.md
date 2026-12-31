@@ -29,13 +29,41 @@ Il faut un compte possédant Minecraft: Java Edition.
 
 ## Contenu du dépôt
 
-Ce dépôt contient le code du **service de présence** et distribue les installeurs du
-launcher. Le code source de l'application n'y est pas encore publié.
-
-| Fichier | Rôle |
+| Dossier | Rôle |
 | --- | --- |
-| [`server.js`](server.js) | Service de présence (Node.js, WebSocket) |
-| [`test/`](test) | Tests automatisés |
+| [`launcher/`](launcher) | Application Windows (Electron) |
+| [`client-mod/`](client-mod) | Mod Fabric qui affiche l'indicateur de présence en jeu |
+| [`server.js`](server.js), [`test/`](test) | Service de présence (Node.js, WebSocket) et ses tests |
+
+## Launcher
+
+Node.js 22 ou plus récent est requis.
+
+```bash
+cd launcher
+npm ci
+npm start
+```
+
+`npm run dist` crée l'installeur Windows dans `launcher/dist/`.
+
+Java et les mods tiers ne sont pas versionnés. Pour un installeur complet, ajoute avant le build :
+
+- un JDK 25 pour Windows x64 dans `launcher/java/win-x64/` (`bin/java.exe` doit s'y trouver) ;
+- les fichiers `.jar` décrits dans [`launcher/mods/README.md`](launcher/mods/README.md).
+
+Sans Java embarqué, le launcher utilise celui du système.
+
+## Mod client
+
+Le mod cible Minecraft 26.2 et demande un JDK 25 et Gradle :
+
+```bash
+cd client-mod
+gradle build
+```
+
+Copie ensuite `build/libs/minerite-launcher-network-1.0.0.jar` dans `launcher/mods/`.
 
 ## Service de présence
 
@@ -44,7 +72,7 @@ connectés. Le serveur Minecraft n'a rien à installer et rien n'est stocké sur
 
 ### Développement
 
-Node.js 20 ou plus récent est requis.
+À la racine du dépôt, avec Node.js 20 ou plus récent :
 
 ```bash
 npm ci
@@ -87,6 +115,7 @@ purement cosmétique et ne doit servir à accorder aucun droit.
 
 ## Licence
 
-Le code de ce dépôt est distribué sous licence [MIT](LICENSE).
+Le code de ce dépôt est distribué sous licence [MIT](LICENSE). Les mods tiers inclus dans
+l'installeur restent soumis à leurs propres licences.
 
 Minerite est un projet indépendant, ni approuvé par Mojang ou Microsoft, ni associé à eux.

@@ -1,2 +1,10 @@
 node_modules/
 .env
+
+launcher/dist/
+launcher/java/
+launcher/mods/*.jar
+launcher/mods/*.disabled
+
+client-mod/.gradle/
+client-mod/build/

@@ -1,0 +1,60 @@
+{
+  "name": "minerite-launcher",
+  "version": "2.1.1",
+  "description": "Launcher Windows du serveur Minecraft Minerite (play.minerite.fr)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --win"
+  },
+  "author": "egoocode",
+  "license": "MIT",
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-store": "^8.2.0",
+    "minecraft-launcher-core": "^3.18.1",
+    "msmc": "^5.0.5"
+  },
+  "build": {
+    "appId": "fr.minerite.launcher",
+    "productName": "Minerite Launcher",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resourcepack",
+        "to": "resourcepack"
+      },
+      {
+        "from": "java/win-x64",
+        "to": "java/win-x64"
+      },
+      {
+        "from": "mods",
+        "to": "mods"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "src/assets/minerite-icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/egoocode/Minerite-Launcher.git",
+    "directory": "launcher"
+  }
+}

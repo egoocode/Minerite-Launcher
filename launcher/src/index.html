@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Minerite Launcher</title>
+  <link rel="icon" type="image/png" href="assets/minerite-icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-sunset">
+  <!-- Fond photo plein cadre (utilisé par toutes les vues) -->
+  <div class="bg-photo"></div>
+  <div class="bg-veil"></div>
+
+    <!-- Barre de titre custom -->
+    <div class="titlebar" id="titlebar">
+      <div class="titlebar-brand">
+        <span class="brand-name">MINERITE</span>
+    </div>
+    <div class="titlebar-controls">
+      <button id="btn-min" class="win-btn" title="Réduire">–</button>
+      <button id="btn-max" class="win-btn win-btn-max" title="Agrandir la fenêtre" aria-label="Agrandir la fenêtre">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M8 21H4a1 1 0 0 1-1-1v-4m18 0v4a1 1 0 0 1-1 1h-4"/></svg>
+      </button>
+      <button id="btn-close" class="win-btn win-btn-close" title="Fermer">×</button>
+    </div>
+  </div>
+
+  <div class="app">
+
+    <!-- ============ ÉCRAN 1 : CHARGEMENT ============ -->
+    <section class="view view-splash active" id="view-splash">
+      <div class="startup-mark" aria-label="Minerite Launcher">
+        <div class="startup-wordmark" aria-label="MINERITE">
+          <span>M</span><span>I</span><span>N</span><span>E</span><span>R</span><span>I</span><span>T</span><span>E</span>
+        </div>
+        <div class="startup-subtitle">LAUNCHER</div>
+      </div>
+      <div class="startup-loader" aria-hidden="true"><span></span></div>
+      <p class="startup-status" id="splash-status">Initialisation du launcher…</p>
+      <span class="startup-version">MINERITE LAUNCHER · v2.1.1</span>
+    </section>
+
+    <!-- ============ ÉCRAN 2 : CONNEXION ============ -->
+    <section class="view view-login" id="view-login">
+      <div class="login-card glass">
+        <div class="splash-logo-square glass">
+          <img class="brand-logo-image" src="assets/minerite-icon.png" alt="Logo Minerite" />
+        </div>
+        <h1 class="login-title">MINERITE</h1>
+        <p class="login-subtitle" data-i18n="login.subtitle">Un serveur de minage français : améliore ta pioche, enchaîne les renaissances. Connecte ton compte Microsoft pour rejoindre l'aventure.</p>
+        <button class="btn-primary login-btn" id="btn-login">
+          <span id="login-btn-label" data-i18n="login.connect">Connexion</span>
+        </button>
+        <p class="login-hint" id="login-error"></p>
+        <a class="login-alt-link" id="link-help" data-i18n="login.help">Problème de connexion ?</a>
+      </div>
+       <span class="login-version">v2.1.1</span>
+    </section>
+
+    <!-- ============ ÉCRAN 3 : HUB PRINCIPAL ============ -->
+    <section class="view view-hub" id="view-hub">
+      <!-- Sidebar -->
+      <nav class="sidebar glass">
+        <button class="avatar-circle" id="btn-avatar" title="Compte">
+          <span class="avatar-placeholder-circle" id="avatar"></span>
+          <img class="avatar-img" id="avatar-img" alt="" />
+          <span class="avatar-status"></span>
+        </button>
+
+        <div class="sidebar-nav">
+          <button class="icon-square active" data-page="home" title="Accueil">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          </button>
+          <button class="icon-square" data-page="content" title="Packs &amp; Mods">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>
+          </button>
+        </div>
+
+        <div class="sidebar-fill"></div>
+
+        <a class="icon-square" id="link-discord" title="Discord">
+          <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-3 9h6M12 6v12"/></svg>
+        </a>
+        <button class="icon-square" id="btn-settings" title="Paramètres">
+          <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0-5 1.2 2.4 2.7.5 1.8-2 2.1 2.1-2 1.8.5 2.7L21 12l-2.4 1.2-.5 2.7 2 1.8-2.1 2.1-1.8-2-2.7.5L12 21l-1.2-2.4-2.7-.5-1.8 2-2.1-2.1 2-1.8-.5-2.7L3 12l2.4-1.2.5-2.7-2-1.8 2.1-2.1 1.8 2 2.7-.5z"/></svg>
+        </button>
+      </nav>
+
+        <!-- Menu compte (masqué par défaut) -->
+        <div class="account-menu glass" id="account-menu">
+          <div class="account-menu-title">Comptes Minecraft</div>
+          <div class="account-list" id="account-list"></div>
+          <button class="account-menu-item account-add" id="btn-add-account">+ Ajouter un compte</button>
+          <button class="account-menu-item account-logout" id="btn-logout" data-i18n="hub.logout">Se déconnecter de ce compte</button>
+        </div>
+
+      <!-- Zone principale -->
+      <main class="stage">
+
+        <!-- ---- Page : Accueil ---- -->
+        <div class="page page-home active" id="page-home">
+          <header class="server-header">
+            <div class="server-status glass-pill" id="server-status-pill">
+              <span class="status-dot online" id="status-dot"></span>
+              <span id="status-text">Chargement du serveur…</span>
+            </div>
+            <div class="server-ip glass-pill">play.minerite.fr</div>
+          </header>
+
+          <div class="hero">
+            <div class="hero-copy">
+              <span class="hero-badge glass-pill" data-i18n="hub.badge">Serveur officiel</span>
+              <h1 class="hero-title">MINERITE</h1>
+              <p class="hero-subtitle" data-i18n="hub.subtitle">Un serveur de minage français : améliore ta pioche, enchaîne les renaissances et grimpe dans le classement des mineurs.</p>
+            </div>
+
+          </div>
+
+          <div class="home-bottom">
+            <section class="news-panel glass">
+              <div class="news-heading"><div><span class="shop-kicker">ACTUALITÉS</span><h3>Dernières mises à jour</h3></div><span class="news-version">v2.1</span></div>
+              <div class="news-grid">
+                <article class="news-card news-card-java"><span class="news-pixel">⌁</span><h4>Java intégré</h4><p>Le launcher fonctionne désormais sur les PC sans Java installé.</p></article>
+                <article class="news-card news-card-presence"><span class="news-pixel">◆</span><h4>Présence Minerite</h4><p>Le petit indicateur près de ton pseudo confirme que tu utilises le launcher.</p></article>
+                <article class="news-card news-card-titles"><span class="news-pixel">▣</span><h4>Interface simplifiée</h4><p>Les titres et la boutique ont été retirés pour garder un launcher plus clair.</p></article>
+              </div>
+            </section>
+            <div class="launch-panel glass">
+              <div class="launch-panel-top"><div><strong>MINERITE CLIENT</strong><small>Prêt à démarrer</small></div></div>
+              <button class="play-btn" id="btn-play">
+                <svg class="play-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 8 6-8 6z"/></svg><span id="play-btn-label" data-i18n="hub.play">Jouer</span><div class="play-btn-progress" id="play-progress"></div>
+              </button>
+            </div>
+          </div>
+
+          <div class="console glass" id="console"></div>
+        </div>
+
+        <!-- ---- Page : Contenus (packs de textures + mods) ---- -->
+        <div class="page page-content" id="page-content">
+          <header class="page-header">
+            <h2 data-i18n="content.title">Packs &amp; Mods</h2>
+            <p data-i18n="content.subtitle">Gère les packs de textures et les mods installés sur ton compte.</p>
+          </header>
+
+          <div class="content-grid">
+            <section class="panel glass">
+              <div class="panel-header">
+                <h3 data-i18n="content.packsTitle">Packs de textures</h3>
+                <div class="panel-actions">
+                  <button class="btn-ghost" id="btn-pack-add" data-i18n="content.add">Ajouter</button>
+                  <button class="btn-ghost" id="btn-pack-folder" data-i18n="content.openFolder">Dossier</button>
+                </div>
+              </div>
+              <div class="item-list" id="packs-list"></div>
+              <p class="empty-state" id="packs-empty" data-i18n="content.packsEmpty">Aucun pack de textures pour l'instant.</p>
+            </section>
+
+            <section class="panel glass">
+              <div class="panel-header">
+                <h3 data-i18n="content.modsTitle">Mods</h3>
+                <div class="panel-actions">
+                  <button class="btn-ghost" id="btn-mod-add" data-i18n="content.add">Ajouter</button>
+                  <button class="btn-ghost" id="btn-mod-folder" data-i18n="content.openFolder">Dossier</button>
+                </div>
+              </div>
+              <div class="item-list" id="mods-list"></div>
+              <p class="empty-state" id="mods-empty" data-i18n="content.modsEmpty">Aucun mod installé.</p>
+            </section>
+          </div>
+        </div>
+
+      </main>
+    </section>
+
+    <!-- ============ PANNEAU PARAMÈTRES (overlay) ============ -->
+    <div class="settings-overlay" id="settings-overlay">
+      <div class="settings-panel glass">
+        <div class="settings-header">
+          <h2 data-i18n="settings.title">Paramètres</h2>
+          <button class="win-btn" id="btn-settings-close">×</button>
+        </div>
+
+        <div class="settings-body">
+          <div class="settings-section">
+            <label data-i18n="settings.theme">Thème de couleur</label>
+            <div class="theme-swatches">
+              <button class="swatch swatch-sunset" data-theme="sunset" title="Coucher de soleil"></button>
+              <button class="swatch swatch-dusk" data-theme="dusk" title="Crépuscule"></button>
+              <button class="swatch swatch-lagoon" data-theme="lagoon" title="Lagon"></button>
+              <button class="swatch swatch-ember" data-theme="ember" title="Braise"></button>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <label data-i18n="settings.language">Langue</label>
+            <div class="lang-toggle">
+              <button class="lang-btn" data-lang="fr">Français</button>
+              <button class="lang-btn" data-lang="en">English</button>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <label data-i18n="settings.ram">
+              RAM allouée : <span id="ram-value">4</span> Go
+            </label>
+            <input type="range" id="ram-slider" min="1" max="16" step="1" value="4" />
+          </div>
+
+          <div class="settings-section settings-row">
+            <div class="settings-field">
+              <label data-i18n="settings.resWidth">Largeur fenêtre</label>
+              <input type="number" id="res-width" class="text-input" min="640" step="10" />
+            </div>
+            <div class="settings-field">
+              <label data-i18n="settings.resHeight">Hauteur fenêtre</label>
+              <input type="number" id="res-height" class="text-input" min="360" step="10" />
+            </div>
+          </div>
+
+          <div class="settings-section settings-row">
+            <div class="switch-row">
+              <label data-i18n="settings.fullscreen">Plein écran au lancement</label>
+              <button class="switch" id="switch-fullscreen"><span class="switch-knob"></span></button>
+            </div>
+            <div class="switch-row">
+              <label data-i18n="settings.closeOnLaunch">Réduire le launcher pendant le jeu</label>
+              <button class="switch" id="switch-close-on-launch"><span class="switch-knob"></span></button>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <label data-i18n="settings.gameDir">Dossier du jeu</label>
+            <div class="dir-row">
+              <input type="text" id="game-dir" class="text-input" readonly data-i18n-placeholder="settings.gameDirDefault" />
+              <button class="btn-ghost" id="btn-pick-dir" data-i18n="settings.choose">Choisir</button>
+              <button class="btn-ghost" id="btn-open-dir" data-i18n="content.openFolder">Dossier</button>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <label data-i18n="settings.jvmArgs">Arguments JVM avancés (optionnel)</label>
+            <input type="text" id="jvm-args" class="text-input" placeholder="-XX:+UseG1GC …" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ ÉCRAN DE LANCEMENT (overlay plein écran) ============ -->
+    <div class="launch-overlay" id="launch-overlay">
+      <div class="launch-card glass">
+        <div class="splash-logo-square glass">
+          <img class="brand-logo-image" src="assets/minerite-icon.png" alt="Logo Minerite" />
+        </div>
+        <h1 class="launch-title">MINERITE</h1>
+        <p class="launch-step" id="launch-step">Préparation du lancement…</p>
+        <div class="launch-progress">
+          <div class="launch-progress-bar" id="launch-progress-bar"></div>
+        </div>
+        <div class="launch-console" id="launch-console"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
