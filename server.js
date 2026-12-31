@@ -31,15 +31,18 @@ const server = http.createServer((request, response) => {
   response.end(JSON.stringify({ error: "not_found" }));
 });
 
-const wss = new WebSocketServer({ server, path: "/presence" });
+const wss = new WebSocketServer({ server, path: "/presence", maxPayload: 4096 });
 
 wss.on("connection", (socket) => {
   let uuid = null;
 
+  // Sans écouteur, une trame invalide ferait tomber tout le processus ; ws ferme déjà la connexion.
+  socket.on("error", (error) => console.warn(`Connexion fermée : ${error.message}`));
+
   socket.on("message", (raw) => {
     let message;
     try { message = JSON.parse(raw.toString()); } catch { return; }
-    if (message.type !== "hello") return;
+    if (message?.type !== "hello") return;
 
     const nextUuid = cleanText(message.uuid, 64);
     const name = cleanText(message.name, 16);
